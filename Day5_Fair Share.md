@@ -115,19 +115,19 @@ Usage decay: usage drops to half its value after `PriorityDecayHalfLife` seconds
 ```ini
 # --- Accounting (required for fair share) ---
 AccountingStorageType=accounting_storage/slurmdbd
-AccountingStorageEnforce=associations
+AccountingStorageEnforce=associations,limits,qos
 
 # --- Priority ---
 PriorityType=priority/multifactor
-PriorityCalcPeriod=5                 # minutes between usage recalculation
-PriorityDecayHalfLife=7-0            # usage half-life (days-hours)
+#PriorityCalcPeriod=5 
+PriorityDecayHalfLife=1-0            # usage half-life (days-hours)
 PriorityUsageResetPeriod=NONE        # NONE, DAILY, WEEKLY, MONTHLY, QUARTERLY, YEARLY
 
-PriorityWeightFairshare=100000
-PriorityWeightAge=1000
+PriorityWeightFairshare=10000
+PriorityWeightAge=2000
 PriorityWeightJobSize=1000
-PriorityWeightPartition=1000
-PriorityWeightQOS=0
+PriorityWeightPartition=10000
+#PriorityWeightQOS=0
 
 # Fair Tree is the default. To force classic instead:
 # PriorityFlags=NO_FAIR_TREE
@@ -161,8 +161,8 @@ Shares are set on associations in the accounting database.
 # Create accounts and users
 sudo sacctmgr add account research Description="Research dept" Organization=cdac
 sudo sacctmgr add account students parent=research Description="Students" Organization=cdac
-sudo sacctmgr add user alice Account=students
-sudo sacctmgr add user bob   Account=students
+sudo sacctmgr add user alice Account=students Fairshare=1
+sudo sacctmgr add user bob   Account=students Fairshare=1
 
 # Set shares (relative weights among siblings)
 sudo sacctmgr modify account research set fairshare=60
